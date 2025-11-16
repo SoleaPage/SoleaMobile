@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLEA – Magliette stampate a mano</title>
+  <meta name="description" content="SOLEA – magliette stampate a mano con linoleum. Sole, natura e stampe artigianali in tiratura limitata.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fff9ed;
+      --bg-alt: #ffffff;
+      --bg-card: #fff3de;
+      --text: #2a2520;
+      --accent: #f3a34a;
+      --accent-dark: #d27b23;
+      --accent-yellow: #ffd36b;
+      --leaf: #3f6c4c;
+      --leaf-soft: #e1f0e5;
+      --border-soft: #f0ddc2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #ffeec6 0, #fff9ed 45%, #fdf6ee 80%);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 249, 237, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(243, 187, 104, 0.2);
+    }
+
+    .container {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-img {
+      height: 42px;
+      width: auto;
+    }
+
+    .logo-text-main {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #b08146;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--accent));
+      transition: width 0.18s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      border-radius: 999px;
+      border: none;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent));
+      color: #fff;
+      box-shadow: 0 7px 20px rgba(243, 163, 74, 0.5);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(214, 142, 54, 0.6);
+    }
+
+    /* HERO */
+    .hero { padding: 3rem 0 2.3rem; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* brand dentro l'hero (TITOLO GRANDE) */
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-logo {
+      height: 80px;
+      width: auto;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(243, 163, 74, 0.55);
+    }
+
+    .hero-brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .hero-brand-name {
+      font-family: "Playfair Display", serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .hero-brand-sub {
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b08146;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8b6b43;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 3.1vw, 3rem);
+      margin-bottom: 0.8rem;
+      color: #2c241e;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, rgba(243, 163, 74, 0.28), rgba(63, 108, 76, 0.2));
+      padding: 0 0.35rem;
+      border-radius: 0.6rem;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      color: #4e4337;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent));
+      color: #fff;
+      font-size: 0.9rem;
+      padding: 0.8rem 1.6rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(243, 163, 74, 0.55);
+      transition: transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-primary span.icon { font-size: 1rem; }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 13px 32px rgba(214, 142, 54, 0.65);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      color: #374133;
+      font-size: 0.9rem;
+      padding: 0.78rem 1.3rem;
+      border: 1px solid rgba(76, 113, 84, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 500;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-ghost .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--leaf);
+    }
+
+    .btn-ghost:hover {
+      background: #e7f2ea;
+      border-color: var(--leaf);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 0.78rem;
+      color: #756857;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-note span { font-size: 0.9rem; }
+
+    .hero-media { position: relative; }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #fff7e1, #ffe3bd);
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+      border: 1px solid rgba(240, 187, 104, 0.35);
+      box-shadow: 0 16px 40px rgba(226, 163, 73, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-mock {
+      border-radius: 1.4rem;
+      overflow: hidden;
+      background: #fbe7c7;
+      aspect-ratio: 4 / 5;
+      position: relative;
+    }
+
+    .hero-mock img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-pill {
+      position: absolute;
+      left: 0.6rem;
+      top: 0.5rem;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent));
+      color: #fff;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(214, 142, 54, 0.4);
+    }
+
+    .hero-badge {
+      position: absolute;
+      right: -0.2rem;
+      bottom: -0.7rem;
+      padding: 0.45rem 1rem;
+      border-radius: 1.4rem;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(80, 94, 77, 0.35);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-badge span.sun-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fffad0 0, #ffd27b 45%, #f3a34a 100%);
+      box-shadow: 0 0 0 3px rgba(243, 163, 74, 0.35);
+      flex-shrink: 0;
+    }
+
+    section { padding: 2.8rem 0; }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      color: #2f261e;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: #5f5344;
+      max-width: 26rem;
+    }
+
+    /* SHOP */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.7rem;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: 1.4rem;
+      padding: 0.9rem;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      box-shadow: 0 10px 26px rgba(234, 186, 116, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(210, 152, 79, 0.35);
+    }
+
+    .product-image {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      background: #fbe9ce;
+      aspect-ratio: 4 / 5;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 0.3rem 0.4rem 0.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .product-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: #5a4d3f;
+      min-height: 2.5em;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 0.1rem;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--leaf);
+    }
+
+    .product-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: var(--leaf-soft);
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      color: #305440;
+    }
+
+    .product-cta {
+      margin-top: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .product-cta button {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent));
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(243, 163, 74, 0.55);
+      transition: transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .product-cta button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(214, 142, 54, 0.65);
+    }
+
+    .product-note {
+      font-size: 0.74rem;
+      color: #6c5e4c;
+    }
+
+    /* DUE COLONNE */
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .card-soft {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 1.4rem;
+      padding: 1.5rem 1.6rem;
+      border: 1px solid rgba(229, 196, 137, 0.55);
+      box-shadow: 0 12px 30px rgba(220, 164, 87, 0.24);
+    }
+
+    .card-soft h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+      color: #2d241d;
+    }
+
+    .card-soft p { font-size: 0.9rem; color: #4e4337; }
+
+    .bullet-list {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-list li { margin-bottom: 0.22rem; }
+
+    .steps { margin-top: 0.7rem; display: grid; gap: 0.65rem; }
+
+    .step-item {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 999px;
+      background: rgba(255, 228, 169, 0.9);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      color: #7c4b1b;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .step-text { font-size: 0.88rem; color: #4e4337; }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem 2rem;
+    }
+
+    .faq-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+      color: #342922;
+    }
+
+    .faq-item p {
+      font-size: 0.86rem;
+      color: #554b3d;
+    }
+
+    /* CONTATTI */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.2rem;
+    }
+
+    .contact-info p {
+      font-size: 0.9rem;
+      color: #4c4337;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-list {
+      font-size: 0.88rem;
+      display: grid;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    /* bottone Instagram piccolo con icona */
+    .contact-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent-yellow), var(--accent));
+      color: #fff;
+      box-shadow: 0 7px 18px rgba(243, 163, 74, 0.45);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.14s ease;
+      width: auto;
+    }
+
+    .contact-ig-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 11px 24px rgba(214, 142, 54, 0.55);
+    }
+
+    .ig-icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .contact-handle {
+      font-size: 0.8rem;
+      color: #5a4e41;
+      margin-top: 0.35rem;
+    }
+
+    form { display: grid; gap: 0.7rem; }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4c4136;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(222, 184, 123, 0.9);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 2.4rem;
+      background: #fffdf7;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 1px solid var(--leaf);
+      border-color: var(--leaf);
+      background: #ffffff;
+    }
+
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .form-footnote {
+      font-size: 0.75rem;
+      color: #756b5c;
+      margin-top: 0.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(237, 200, 135, 0.7);
+      padding: 1.6rem 0 1.4rem;
+      font-size: 0.8rem;
+      color: #6e6455;
+      background: rgba(255, 246, 228, 0.95);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-cols,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero { padding-top: 2.2rem; }
+      .hero-media { order: -1; }
+
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .hero-brand {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-cta { display: none; }
+
+      .hero-grid { gap: 2rem; }
+      .shop-grid { grid-template-columns: minmax(0, 1fr); }
+      .faq-grid { grid-template-columns: minmax(0, 1fr); }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-brand-name {
+        font-size: 1.8rem;
+      }
+
+      .hero-logo {
+        height: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo-wrap">
+          <img src="img/logo-solea.jpg" alt="SOLEA logo" class="logo-img">
+          <div>
+            <div class="logo-text-main">SOLEA</div>
+            <div class="logo-text-sub">hand made</div>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#shop">Shop</a>
+          <a href="#about">Chi sono</a>
+          <a href="#process">Tecnica</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contatti</a>
+        </div>
+        <button class="nav-cta" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">
+          Vedi la collezione
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <!-- LOGO + TITOLO NELL'HERO (grande) -->
+          <div class="hero-brand">
+            <img src="img/logo-solea.jpg" alt="SOLEA" class="hero-logo">
+            <div class="hero-brand-text">
+              <span class="hero-brand-name">SOLEA</span>
+              <span class="hero-brand-sub">hand made</span>
+            </div>
+          </div>
+
+          <div class="hero-eyebrow">Sole, natura, inchiostro</div>
+
+          <h1 class="hero-title">
+            Magliette che nascono
+            <span class="hero-highlight">da un linoleum inciso a mano.</span>
+          </h1>
+          <p class="hero-subtitle">
+            SOLEA è il piccolo laboratorio di Giulia, dove il sole incontra la natura:
+            magliette stampate a mano con matrici in linoleum, una per una,
+            con texture e imperfezioni che le rendono uniche.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">
+              <span class="icon">☀️</span>
+              Scopri lo shop
+            </button>
+            <button class="btn-ghost" onclick="document.querySelector('#process').scrollIntoView({behavior:'smooth'})">
+              <span class="dot"></span>
+              Guarda come stampo le magliette
+            </button>
+          </div>
+          <p class="hero-note">
+            <span>🌿</span>
+            Tirature limitate · stampa artigianale · vestibilità regular e comoda.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <div class="hero-mock">
+              <img src="img/maglia-occhi-natura.jpg" alt="Maglietta Occhi sulla Natura">
+              <div class="hero-pill">stampa a mano</div>
+            </div>
+          </div>
+          <div class="hero-badge">
+            <span class="sun-dot"></span>
+            <div>
+              <strong>Occhi sulla Natura</strong><br>
+              <span style="font-size:0.72rem;">Una delle stampe della collezione SOLEA.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Collezione SOLEA</h2>
+          </div>
+          <p class="section-subtitle">
+            Sole che filtra tra gli alberi, profili di bosco e occhi che osservano la natura.
+            Ogni modello è stampato in piccola serie e non viene replicato identico.
+          </p>
+        </div>
+
+        <div class="shop-grid">
+          <!-- PRODOTTO 1 -->
+          <article class="product-card">
+            <div class="product-image">
+              <img src="img/maglia-fungo-verde.jpg" alt="Maglietta Fungo tra le fronde">
+            </div>
+            <div class="product-info">
+              <div class="product-title">Fungo tra le fronde – T-shirt unisex</div>
+              <div class="product-desc">
+                Un fungo nascosto tra le fronde del bosco, stampato a mano in linoleum su maglia verde.
+                Vestibilità unisex regular, morbida e comoda.
+              </div>
+              <div class="product-meta">
+                <div class="product-price">€ 35</div>
+                <div class="product-tag">tiratura limitata</div>
+              </div>
+              <div class="product-cta">
+                <button type="button" onclick="window.open('https://www.instagram.com/__solea.__/','_blank')">
+                  Ordina su Instagram
+                </button>
+                <span class="product-note">S, M, L, XL · regular fit</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODOTTO 2 -->
+          <article class="product-card">
+            <div class="product-image">
+              <img src="img/maglia-fungo-bianco.jpg" alt="Maglietta Luce nel sottobosco">
+            </div>
+            <div class="product-info">
+              <div class="product-title">Luce nel sottobosco – T-shirt unisex</div>
+              <div class="product-desc">
+                Lo stesso fungo, ma immerso in una luce più chiara: la stampa rossa risalta sul bianco
+                con un contrasto pulito e artigianale. Vestibilità unisex regular.
+              </div>
+              <div class="product-meta">
+                <div class="product-price">€ 35</div>
+                <div class="product-tag">edizione numerata</div>
+              </div>
+              <div class="product-cta">
+                <button type="button" onclick="window.open('https://www.instagram.com/__solea.__/','_blank')">
+                  Ordina su Instagram
+                </button>
+                <span class="product-note">S, M, L, XL · regular fit</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PRODOTTO 3 -->
+          <article class="product-card">
+            <div class="product-image">
+              <img src="img/maglia-occhi-natura.jpg" alt="Maglietta Occhi sulla Natura">
+            </div>
+            <div class="product-info">
+              <div class="product-title">Occhi sulla Natura – T-shirt unisex</div>
+              <div class="product-desc">
+                Un albero che osserva, con occhi nascosti fra le foglie.
+                Stampa verde linoleum su bianco, vestibilità unisex regular.
+              </div>
+              <div class="product-meta">
+                <div class="product-price">€ 35</div>
+                <div class="product-tag">small batch</div>
+              </div>
+              <div class="product-cta">
+                <button type="button" onclick="window.open('https://www.instagram.com/__solea.__/','_blank')">
+                  Ordina su Instagram
+                </button>
+                <span class="product-note">S, M, L, XL · regular fit</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p style="font-size:0.8rem;color:#6c5e4c;margin-top:1.2rem;">
+          Per ordini personalizzati, colori diversi o richieste su taglie particolari, scrivimi direttamente su Instagram.
+        </p>
+      </div>
+    </section>
+
+    <!-- CHI SONO + TECNICA -->
+    <section id="about">
+      <div class="container two-cols">
+        <div class="card-soft">
+          <h3>Chi c’è dietro SOLEA</h3>
+          <p>
+            Ciao, sono Giulia e SOLEA è il mio spazio dove metto insieme
+            sole, natura e inchiostro. Ho iniziato a incidere linoleum per
+            curiosità, poi mi sono accorta che quelle matrici potevano vivere
+            anche sulle magliette, non solo sulla carta.
+          </p>
+          <p style="margin-top:0.7rem;">
+            Ogni pezzo passa dal mio tavolo: disegno, incisione, inchiostrazione
+            e stampa. Nessun processo industriale, solo mani che si sporcano,
+            tempi lenti e attenzione ai dettagli.
+          </p>
+          <ul class="bullet-list">
+            <li>Stampe realizzate a mano in piccole tirature</li>
+            <li>Palette ispirate al sole, ai boschi, alle montagne</li>
+            <li>Vestibilità unisex regular, pensata per essere comoda</li>
+          </ul>
+        </div>
+
+        <div class="card-soft" id="process">
+          <h3>Come nascono le magliette</h3>
+          <p>
+            Utilizzo la tecnica della <strong>stampa a linoleum</strong> (linocut).
+            È una tecnica di stampa a rilievo: tutto ciò che resta in alto si
+            inchiostra e si trasferisce sulla maglietta.
+          </p>
+          <div class="steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-text">
+                Disegno il soggetto ispirandomi a elementi naturali: alberi, funghi, occhi, raggi di sole.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-text">
+                Trasferisco il disegno su una lastra di linoleum e incido a mano
+                le parti che resteranno “vuote”.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-text">
+                Stendo l’inchiostro con un rullo e posiziono con cura la
+                maglietta sulla matrice, esercitando pressione.
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-text">
+                Sollevo il tessuto: ogni stampa è leggermente diversa, con una
+                sua luce e la sua texture. Nessuna maglietta è identica a un’altra.
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.82rem;color:#75695b;margin-top:0.7rem;">
+            È il contrario della produzione in serie: qui ogni raggio di sole, ogni
+            difetto d’inchiostro racconta che è stato fatto a mano.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Domande frequenti</h2>
+          <p class="section-subtitle">
+            Qualche informazione utile su taglie, lavaggi e tempi di spedizione.
+            Per qualsiasi dubbio puoi sempre scrivermi.
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>Che taglia devo scegliere?</h4>
+            <p>
+              Le magliette hanno una vestibilità unisex <strong>regular</strong>.
+              Se sei indecisə tra due taglie, ti consiglio quella più grande per un fit più rilassato.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>Come devo lavare la maglietta?</h4>
+            <p>
+              Lavaggio a massimo 30°, maglietta al rovescio, niente candeggianti.
+              Meglio evitare l’asciugatrice per far durare di più la stampa.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>In quanto tempo riceverò il mio ordine?</h4>
+            <p>
+              Di solito preparo e spedisco in <strong>5 giorni lavorativi</strong>.
+              La consegna in Italia richiede in media <strong>5–10 giorni</strong>.
+              Se hai urgenza, scrivimi prima su Instagram.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>Fai resi o cambi taglia?</h4>
+            <p>
+              Sì, contattami entro <strong>3 giorni</strong> dal ricevimento.
+              Le spese di spedizione per reso o cambio sono a carico di <strong>Solea</strong>.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>Posso chiedere una stampa personalizzata?</h4>
+            <p>
+              Dipende dal periodo e dal tipo di idea, ma se hai un progetto in mente
+              scrivimi su Instagram: mi piace lavorare su pezzi pensati insieme.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h4>Le tirature sono numerate?</h4>
+            <p>
+              Sì, per molte stampe numererò a mano la maglietta (es. 4/25)
+              in modo che tu sappia quante copie esistono.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 class="section-title" style="margin-bottom:0.5rem;">Contatti & ordini</h2>
+          <p>
+            Vuoi ordinare una maglietta, chiedere una personalizzazione o proporre una collaborazione?
+            Il modo più semplice è scrivermi su Instagram.
+          </p>
+          <div class="contact-list">
+            <a class="contact-ig-btn" href="https://www.instagram.com/__solea.__/" target="_blank">
+              <img src="img/inst.png" alt="Instagram" class="ig-icon">
+              <span>Scrivimi su Instagram</span>
+            </a>
+            <p class="contact-handle">@__solea.__</p>
+          </div>
+        </div>
+
+        <div class="card-soft">
+          <h3>Scrivimi un messaggio dal sito</h3>
+          <form id="contact-form">
+            <div class="form-row-inline">
+              <div>
+                <label for="name">Nome</label>
+                <input id="name" name="Nome" type="text" placeholder="Il tuo nome" />
+              </div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="Email" type="email" placeholder="nome@email.com" />
+              </div>
+            </div>
+            <div>
+              <label for="subject">Oggetto</label>
+              <input id="subject" name="Oggetto" type="text" placeholder="Ordine, info, collaborazione..." />
+            </div>
+            <div>
+              <label for="message">Messaggio</label>
+              <textarea id="message" name="Messaggio" rows="4" placeholder="Scrivimi cosa ti piacerebbe ordinare o chiedere."></textarea>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:0.3rem;" id="sendMailBtn">
+              Invia il messaggio
+            </button>
+            <div class="form-footnote">
+              Il messaggio verrà inviato a <strong>soleaa.page@gmail.com</strong> tramite il tuo programma di posta.
+              In alternativa puoi sempre scrivermi direttamente su Instagram.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> SOLEA · Sole, natura e stampe a mano</div>
+      <div class="footer-links">
+        <a href="#home">Torna su</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact">Contatti</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // anno footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // scroll morbido sui link interni
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (targetId.length > 1) {
+          e.preventDefault();
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            window.scrollTo({
+              top: targetEl.offsetTop - 70,
+              behavior: "smooth"
+            });
+          }
+        }
+      });
+    });
+
+    // invio mail tramite client di posta
+    const sendBtn = document.getElementById("sendMailBtn");
+    if (sendBtn) {
+      sendBtn.addEventListener("click", () => {
+        const name = document.getElementById("name").value || "";
+        const email = document.getElementById("email").value || "";
+        const subject = document.getElementById("subject").value || "Messaggio dal sito SOLEA";
+        const message = document.getElementById("message").value || "";
+
+        const body =
+          "Nome: " + name + "%0A" +
+          "Email: " + email + "%0A%0A" +
+          message;
+
+        window.location.href =
+          "mailto:soleaa.page@gmail.com" +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + body;
+      });
+    }
+  </script>
+</body>
+</html>
